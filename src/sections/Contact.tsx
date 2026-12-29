@@ -73,45 +73,46 @@ export default function Contact() {
   };
 
   const inputClasses =
-    'w-full rounded-lg border border-line bg-ink px-4 py-3 text-sm text-white placeholder:text-neutral-500 outline-none transition-colors focus:border-accent';
+    'input-glow w-full rounded-xl border border-line bg-ink/80 px-4 py-3.5 text-sm text-white placeholder:text-neutral-500 outline-none';
 
   return (
-    <section id="contact" className="scroll-mt-20 border-t border-line">
-      <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8">
+    <section id="contact" className="relative scroll-mt-20 overflow-hidden border-t border-line">
+      <div className="orb -left-40 top-16 h-72 w-72 bg-emerald-500/10" aria-hidden />
+      <div className="relative mx-auto max-w-6xl px-5 py-24 sm:px-8">
         <SectionHeading
           index="05 / Contact"
           title="Get In Touch"
           sub="Learning opportunities, internship openings, or just to connect with another security learner — my inbox is open."
         />
         <div className="grid gap-10 lg:grid-cols-5">
-          <Reveal>
-            <ul className="space-y-5 lg:col-span-2">
+          <Reveal className="lg:col-span-2">
+            <ul className="space-y-4">
               <li>
-                <a href={`mailto:${profile.email}`} className="flex items-center gap-3 text-neutral-300 transition-colors hover:text-accent">
+                <a href={`mailto:${profile.email}`} className="card-hover flex items-center gap-4 rounded-2xl border border-line bg-panel p-4 text-neutral-200 hover:text-accent">
                   <Mail className="h-5 w-5 shrink-0 text-accent" aria-hidden />
                   <span className="break-all">{profile.email}</span>
                 </a>
               </li>
               <li>
-                <a href={profile.github} target="_blank" rel="noreferrer" className="flex items-center gap-3 text-neutral-300 transition-colors hover:text-accent">
+                <a href={profile.github} target="_blank" rel="noreferrer" className="card-hover flex items-center gap-4 rounded-2xl border border-line bg-panel p-4 text-neutral-200 hover:text-accent">
                   <Github className="h-5 w-5 shrink-0 text-accent" aria-hidden />
                   github.com/saif-449
                 </a>
               </li>
               <li>
-                <a href={profile.linkedin} target="_blank" rel="noreferrer" className="flex items-center gap-3 text-neutral-300 transition-colors hover:text-accent">
+                <a href={profile.linkedin} target="_blank" rel="noreferrer" className="card-hover flex items-center gap-4 rounded-2xl border border-line bg-panel p-4 text-neutral-200 hover:text-accent">
                   <Linkedin className="h-5 w-5 shrink-0 text-accent" aria-hidden />
                   linkedin.com/in/saif449
                 </a>
               </li>
-              <li className="flex items-center gap-3 text-neutral-300">
+              <li className="flex items-center gap-4 rounded-2xl border border-line bg-panel p-4 text-neutral-200">
                 <MapPin className="h-5 w-5 shrink-0 text-accent" aria-hidden />
                 {profile.location}
               </li>
             </ul>
           </Reveal>
-          <Reveal delay={0.1}>
-            <form onSubmit={handleSubmit} className="space-y-4 lg:col-span-3" aria-label="Contact form">
+          <Reveal delay={0.1} className="lg:col-span-3">
+            <form onSubmit={handleSubmit} className="glass space-y-5 rounded-3xl border border-line p-6 shadow-card sm:p-8" aria-label="Contact form">
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
                   <label htmlFor="contact-name" className="mb-2 block text-sm font-medium text-neutral-300">
@@ -173,7 +174,7 @@ export default function Contact() {
               <button
                 type="submit"
                 disabled={status === 'sending'}
-                className="inline-flex items-center gap-2 rounded-lg bg-accent px-6 py-3 text-sm font-semibold text-ink transition-colors hover:bg-emerald-400 disabled:cursor-not-allowed disabled:opacity-60"
+                className="btn-primary inline-flex items-center gap-2 rounded-xl px-7 py-3.5 text-sm font-bold text-ink disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {status === 'sending' ? (
                   <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
