@@ -3,7 +3,7 @@
 Advanced portfolio website for **Saif Khan**, Cyber Security learner and aspiring Penetration Tester.
 Rebuilt from a single HTML file into a modern component-based React app (same stack family as NEON STORE).
 
-Live: https://saif449.netlify.app/ · GitHub: https://github.com/saif-449 · LinkedIn: https://www.linkedin.com/in/saif449
+Live: https://saif449.vercel.app/ · GitHub: https://github.com/saif-449 · LinkedIn: https://www.linkedin.com/in/saif449
 
 ## Tech Stack
 

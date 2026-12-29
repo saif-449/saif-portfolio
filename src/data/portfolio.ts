@@ -12,7 +12,7 @@ export const profile = {
   email: 'alviahmedsaif321@gmail.com',
   github: 'https://github.com/saif-449',
   linkedin: 'https://www.linkedin.com/in/saif449',
-  site: 'https://saif449.netlify.app/',
+  site: 'https://saif449.vercel.app/',
 };
 
 export type SkillStatus = 'Done' | 'Learning' | 'Next';
