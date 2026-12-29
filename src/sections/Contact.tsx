@@ -97,7 +97,7 @@ export default function Contact() {
   };
 
   const inputClasses =
-    'input-glow w-full rounded-xl border border-line bg-ink/80 px-4 py-3.5 text-sm text-white placeholder:text-neutral-500 outline-none';
+    'input-glow w-full rounded-xl border border-line bg-ink/80 px-4 py-3.5 text-sm text-zinc-900 dark:text-white placeholder:text-zinc-500 dark:placeholder:text-neutral-500 outline-none';
 
   return (
     <section id="contact" className="relative scroll-mt-20 overflow-hidden border-t border-line">
@@ -112,24 +112,24 @@ export default function Contact() {
           <Reveal className="lg:col-span-2">
             <ul className="space-y-4">
               <li>
-                <a href={`mailto:${profile.email}`} className="card-hover flex items-center gap-4 rounded-2xl border border-line bg-panel p-4 text-neutral-200 hover:text-accent">
+                <a href={`mailto:${profile.email}`} className="card-hover flex items-center gap-4 rounded-2xl border border-line bg-panel p-4 text-zinc-800 dark:text-neutral-200 hover:text-accent">
                   <Mail className="h-5 w-5 shrink-0 text-accent" aria-hidden />
                   <span className="break-all">{profile.email}</span>
                 </a>
               </li>
               <li>
-                <a href={profile.github} target="_blank" rel="noreferrer" className="card-hover flex items-center gap-4 rounded-2xl border border-line bg-panel p-4 text-neutral-200 hover:text-accent">
+                <a href={profile.github} target="_blank" rel="noreferrer" className="card-hover flex items-center gap-4 rounded-2xl border border-line bg-panel p-4 text-zinc-800 dark:text-neutral-200 hover:text-accent">
                   <Github className="h-5 w-5 shrink-0 text-accent" aria-hidden />
                   github.com/saif-449
                 </a>
               </li>
               <li>
-                <a href={profile.linkedin} target="_blank" rel="noreferrer" className="card-hover flex items-center gap-4 rounded-2xl border border-line bg-panel p-4 text-neutral-200 hover:text-accent">
+                <a href={profile.linkedin} target="_blank" rel="noreferrer" className="card-hover flex items-center gap-4 rounded-2xl border border-line bg-panel p-4 text-zinc-800 dark:text-neutral-200 hover:text-accent">
                   <Linkedin className="h-5 w-5 shrink-0 text-accent" aria-hidden />
                   linkedin.com/in/saif449
                 </a>
               </li>
-              <li className="flex items-center gap-4 rounded-2xl border border-line bg-panel p-4 text-neutral-200">
+              <li className="flex items-center gap-4 rounded-2xl border border-line bg-panel p-4 text-zinc-800 dark:text-neutral-200">
                 <MapPin className="h-5 w-5 shrink-0 text-accent" aria-hidden />
                 {profile.location}
               </li>
@@ -151,7 +151,7 @@ export default function Contact() {
               </div>
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label htmlFor="contact-name" className="mb-2 block text-sm font-medium text-neutral-300">
+                  <label htmlFor="contact-name" className="mb-2 block text-sm font-medium text-zinc-700 dark:text-neutral-300">
                     Name
                   </label>
                   <input
@@ -165,7 +165,7 @@ export default function Contact() {
                   />
                 </div>
                 <div>
-                  <label htmlFor="contact-email" className="mb-2 block text-sm font-medium text-neutral-300">
+                  <label htmlFor="contact-email" className="mb-2 block text-sm font-medium text-zinc-700 dark:text-neutral-300">
                     Email
                   </label>
                   <input
@@ -180,8 +180,8 @@ export default function Contact() {
                 </div>
               </div>
               <div>
-                <label htmlFor="contact-subject" className="mb-2 block text-sm font-medium text-neutral-300">
-                  Subject <span className="text-neutral-500">(optional)</span>
+                <label htmlFor="contact-subject" className="mb-2 block text-sm font-medium text-zinc-700 dark:text-neutral-300">
+                  Subject <span className="text-zinc-500 dark:text-neutral-500">(optional)</span>
                 </label>
                 <input
                   id="contact-subject"
@@ -193,7 +193,7 @@ export default function Contact() {
                 />
               </div>
               <div>
-                <label htmlFor="contact-message" className="mb-2 block text-sm font-medium text-neutral-300">
+                <label htmlFor="contact-message" className="mb-2 block text-sm font-medium text-zinc-700 dark:text-neutral-300">
                   Message
                 </label>
                 <textarea
@@ -210,7 +210,7 @@ export default function Contact() {
               <button
                 type="submit"
                 disabled={status === 'sending'}
-                className="btn-primary inline-flex items-center gap-2 rounded-xl px-7 py-3.5 text-sm font-bold text-ink disabled:cursor-not-allowed disabled:opacity-60"
+                className="btn-primary inline-flex items-center gap-2 rounded-xl px-7 py-3.5 text-sm font-bold text-[#04120c] disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {status === 'sending' ? (
                   <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
@@ -226,13 +226,13 @@ export default function Contact() {
                 </p>
               )}
               {status === 'error' && (
-                <p className="text-sm text-red-400" role="alert">
+                <p className="text-sm text-red-600 dark:text-red-400" role="alert">
                   {errorText}
                 </p>
               )}
-              <p className="text-xs text-neutral-500">
+              <p className="text-xs text-zinc-500 dark:text-neutral-500">
                 Prefer email?{' '}
-                <a href={mailtoHref} className="text-neutral-300 underline-offset-2 transition-colors hover:text-accent hover:underline">
+                <a href={mailtoHref} className="text-zinc-700 dark:text-neutral-300 underline-offset-2 transition-colors hover:text-accent hover:underline">
                   Send via your mail app instead
                 </a>
                 .

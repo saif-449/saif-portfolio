@@ -8,8 +8,8 @@ import { roadmap } from '../data/portfolio';
 const stateLabel = { done: 'Done', current: 'In progress', upcoming: 'Upcoming' } as const;
 const labelClasses = {
   done: 'border-accent/50 bg-accent/10 text-accent',
-  current: 'border-yellow-500/40 bg-yellow-500/10 text-yellow-300',
-  upcoming: 'border-line text-neutral-500',
+  current: 'border-yellow-500/40 bg-yellow-500/10 text-yellow-700 dark:text-yellow-300',
+  upcoming: 'border-line text-zinc-500 dark:text-neutral-500',
 } as const;
 
 export default function Roadmap() {
@@ -40,17 +40,17 @@ export default function Roadmap() {
                   aria-hidden
                   className={`absolute left-0 top-4 flex h-7 w-7 items-center justify-center rounded-full border font-mono text-[11px] font-bold ${
                     item.state === 'done'
-                      ? 'border-accent bg-accent text-ink'
+                      ? 'border-accent bg-accent text-[#04120c]'
                       : item.state === 'current'
                         ? 'animate-pulse-ring border-accent bg-ink text-accent'
-                        : 'border-line bg-panel text-neutral-500'
+                        : 'border-line bg-panel text-zinc-500 dark:text-neutral-500'
                   }`}
                 >
                   {item.state === 'done' ? <Check className="h-4 w-4" /> : i}
                 </span>
                 <article className={`card-hover rounded-2xl border bg-panel p-5 shadow-card sm:p-6 ${item.state === 'current' ? 'border-accent/40' : 'border-line'}`}>
                   <div className="flex flex-wrap items-start justify-between gap-3">
-                    <h3 className="font-semibold text-white">
+                    <h3 className="font-semibold text-zinc-900 dark:text-white">
                       <span className="mr-2.5 rounded-md border border-accent/30 bg-accent/10 px-2 py-0.5 font-mono text-xs text-accent">{item.phase}</span>
                       {item.title}
                     </h3>
@@ -58,7 +58,7 @@ export default function Roadmap() {
                       {stateLabel[item.state]}
                     </span>
                   </div>
-                  <p className="mt-2 text-sm leading-relaxed text-neutral-400">{item.detail}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-neutral-400">{item.detail}</p>
                 </article>
               </li>
             </Reveal>

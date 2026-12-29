@@ -20,12 +20,12 @@ export default function About() {
         <div className="grid gap-10 lg:grid-cols-5">
           <Reveal className="lg:col-span-3">
             <div>
-              <p className="text-lg leading-relaxed text-neutral-300">
-                I am a CST diploma student building a career in <span className="font-semibold text-mint">Cyber Security</span>.
+              <p className="text-lg leading-relaxed text-zinc-700 dark:text-neutral-300">
+                I am a CST diploma student building a career in <span className="font-semibold text-emerald-700 dark:text-mint">Cyber Security</span>.
                 I learn fundamentals first — networking, Linux, then programming — and practise everything
                 hands-on in my own lab instead of only watching videos.
               </p>
-              <p className="mt-4 leading-relaxed text-neutral-400">
+              <p className="mt-4 leading-relaxed text-zinc-600 dark:text-neutral-400">
                 My roadmap is fixed and phase-based: lab setup, networking and Linux, security fundamentals,
                 recon, exploitation, then Web/API security, cloud security and AppSec. Everything on this page
                 is real progress, with honest status on what is done, what I am learning now, and what comes next.
@@ -37,8 +37,8 @@ export default function About() {
                       <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-accent/30 bg-accent/10">
                         <fact.icon className="h-5 w-5 text-accent" aria-hidden />
                       </span>
-                      <h3 className="mt-4 font-semibold text-white">{fact.title}</h3>
-                      <p className="mt-2 text-sm leading-relaxed text-neutral-400">{fact.text}</p>
+                      <h3 className="mt-4 font-semibold text-zinc-900 dark:text-white">{fact.title}</h3>
+                      <p className="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-neutral-400">{fact.text}</p>
                     </article>
                   </Reveal>
                 ))}
@@ -52,14 +52,14 @@ export default function About() {
               </h3>
               <ul className="mt-5 space-y-3.5">
                 {nowLearning.map((item) => (
-                  <li key={item} className="flex gap-3 text-sm leading-relaxed text-neutral-300">
+                  <li key={item} className="flex gap-3 text-sm leading-relaxed text-zinc-700 dark:text-neutral-300">
                     <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden />{item}
                   </li>
                 ))}
               </ul>
-              <div className="mt-6 border-t border-line pt-5 font-mono text-xs leading-relaxed text-neutral-500">
+              <div className="mt-6 border-t border-line pt-5 font-mono text-xs leading-relaxed text-zinc-500 dark:text-neutral-500">
                 <p><span className="text-accent">$</span> daily_routine --check</p>
-                <p className="mt-1 text-neutral-400">theory · docs · labs · notes · revision</p>
+                <p className="mt-1 text-zinc-600 dark:text-neutral-400">theory · docs · labs · notes · revision</p>
               </div>
             </aside>
           </Reveal>

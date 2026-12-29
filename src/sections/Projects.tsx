@@ -25,21 +25,21 @@ export default function Projects() {
                       <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-accent/30 bg-accent/10 transition-shadow group-hover:shadow-glow">
                         <FolderGit2 className="h-5 w-5 text-accent" aria-hidden />
                       </span>
-                      <h3 className={`font-bold text-white ${featured ? 'text-2xl sm:text-3xl' : 'text-xl'}`}>{project.name}</h3>
+                      <h3 className={`font-bold text-zinc-900 dark:text-white ${featured ? 'text-2xl sm:text-3xl' : 'text-xl'}`}>{project.name}</h3>
                     </span>
                     <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-accent/50 bg-accent/10 px-3 py-1 text-[11px] font-semibold text-accent">
                       {featured && <Sparkles className="h-3.5 w-3.5" aria-hidden />}{project.status}
                     </span>
                   </div>
-                  <p className={`relative mt-4 flex-1 leading-relaxed text-neutral-400 ${featured ? 'max-w-2xl text-base' : ''}`}>{project.description}</p>
+                  <p className={`relative mt-4 flex-1 leading-relaxed text-zinc-600 dark:text-neutral-400 ${featured ? 'max-w-2xl text-base' : ''}`}>{project.description}</p>
                   <ul className="relative mt-6 flex flex-wrap gap-2" aria-label="Technologies">
                     {project.tech.map((tech) => (
-                      <li key={tech} className="rounded-md border border-line bg-ink/70 px-2.5 py-1 font-mono text-xs text-neutral-300">{tech}</li>
+                      <li key={tech} className="rounded-md border border-line bg-ink/70 px-2.5 py-1 font-mono text-xs text-zinc-700 dark:text-neutral-300">{tech}</li>
                     ))}
                   </ul>
                   <a
                     href={project.link} target="_blank" rel="noreferrer"
-                    className="relative mt-7 inline-flex w-fit items-center gap-1.5 text-sm font-bold text-accent transition-all hover:gap-2.5 hover:text-emerald-300"
+                    className="relative mt-7 inline-flex w-fit items-center gap-1.5 text-sm font-bold text-accent transition-all hover:gap-2.5 hover:text-emerald-700 dark:hover:text-emerald-300"
                   >
                     {project.linkLabel}<ArrowUpRight className="h-4 w-4" aria-hidden />
                   </a>

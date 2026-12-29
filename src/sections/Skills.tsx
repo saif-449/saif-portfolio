@@ -16,8 +16,8 @@ const skillIcons: Record<string, LucideIcon> = {
 
 const statusStyle: Record<SkillStatus, { icon: LucideIcon; classes: string; segments: number; stage: string }> = {
   Done: { icon: CheckCircle2, classes: 'border-accent/50 bg-accent/10 text-accent', segments: 3, stage: 'Foundation complete' },
-  Learning: { icon: Loader, classes: 'border-yellow-500/40 bg-yellow-500/10 text-yellow-300', segments: 2, stage: 'In progress now' },
-  Next: { icon: CircleDashed, classes: 'border-line text-neutral-500', segments: 1, stage: 'Up next in roadmap' },
+  Learning: { icon: Loader, classes: 'border-yellow-500/40 bg-yellow-500/10 text-yellow-700 dark:text-yellow-300', segments: 2, stage: 'In progress now' },
+  Next: { icon: CircleDashed, classes: 'border-line text-zinc-500 dark:text-neutral-500', segments: 1, stage: 'Up next in roadmap' },
 };
 
 export default function Skills() {
@@ -46,15 +46,15 @@ export default function Skills() {
                       <style.icon className="h-3.5 w-3.5" aria-hidden />{skill.status}
                     </span>
                   </div>
-                  <h3 className="mt-4 font-semibold text-white">{skill.name}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-neutral-400">{skill.detail}</p>
+                  <h3 className="mt-4 font-semibold text-zinc-900 dark:text-white">{skill.name}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-neutral-400">{skill.detail}</p>
                   <div className="mt-5">
                     <div className="flex gap-1.5" aria-hidden>
                       {[0, 1, 2].map((n) => (
-                        <span key={n} className={`h-1.5 flex-1 rounded-full ${n < style.segments ? 'bg-accent' : 'bg-neutral-800'}`} />
+                        <span key={n} className={`h-1.5 flex-1 rounded-full ${n < style.segments ? 'bg-accent' : 'bg-zinc-200 dark:bg-neutral-800'}`} />
                       ))}
                     </div>
-                    <p className="mt-2 font-mono text-[11px] uppercase tracking-wider text-neutral-500">{style.stage}</p>
+                    <p className="mt-2 font-mono text-[11px] uppercase tracking-wider text-zinc-500 dark:text-neutral-500">{style.stage}</p>
                   </div>
                 </article>
               </Reveal>

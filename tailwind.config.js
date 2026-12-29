@@ -1,14 +1,15 @@
 /** @type {import('tailwindcss').Config} */
 export default {
+  darkMode: 'class',
   content: ['./index.html', './src/**/*.{ts,tsx}'],
   theme: {
     extend: {
       colors: {
-        ink: '#050807',
-        panel: '#0c100e',
-        panel2: '#101613',
-        line: '#1f2a24',
-        accent: '#10b981',
+        ink: 'rgb(var(--ink) / <alpha-value>)',
+        panel: 'rgb(var(--panel) / <alpha-value>)',
+        panel2: 'rgb(var(--panel2) / <alpha-value>)',
+        line: 'rgb(var(--line) / <alpha-value>)',
+        accent: 'rgb(var(--accent) / <alpha-value>)',
         accentdark: '#047857',
         mint: '#6ee7b7',
       },
@@ -33,7 +34,7 @@ export default {
       },
       boxShadow: {
         glow: '0 0 0 1px rgba(16,185,129,.35), 0 18px 50px -18px rgba(16,185,129,.45)',
-        card: '0 20px 45px -24px rgba(0,0,0,.9)',
+        card: 'var(--shadow-card)',
       },
     },
   },
