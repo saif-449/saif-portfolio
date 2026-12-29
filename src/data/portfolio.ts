@@ -7,7 +7,7 @@
 export const profile = {
   name: 'Saif Khan',
   role: 'Cyber Security Learner',
-  goal: 'Aspiring Penetration Tester',
+  goal: 'Aspiring AI Security Engineer',
   location: 'Mymensingh, Bangladesh',
   email: 'alviahmedsaif321@gmail.com',
   github: 'https://github.com/saif-449',
@@ -42,7 +42,7 @@ export interface Phase {
   state: 'done' | 'current' | 'upcoming';
 }
 
-// Summary of my FINAL v2.0 roadmap.
+// Summary of my FINAL v3.0 roadmap.
 export const roadmap: Phase[] = [
   { phase: 'Phase 0', title: 'Lab Setup', detail: 'VirtualBox + Kali Linux lab ready and in use.', state: 'done' },
   { phase: 'Phase 1', title: 'Networking + Linux', detail: 'Networking fundamentals done, Linux basics done, going deeper.', state: 'current' },
@@ -53,6 +53,7 @@ export const roadmap: Phase[] = [
   { phase: 'Phase 6', title: 'eJPT (readiness-based)', detail: 'First certification when lab practice says I am ready.', state: 'upcoming' },
   { phase: 'Phase 7', title: 'Web Security', detail: 'OWASP Top 10, Burp Suite, PortSwigger Academy labs.', state: 'upcoming' },
   { phase: 'Phase 8', title: 'API Security', detail: 'REST/GraphQL testing, auth flaws, BOLA, JWT.', state: 'upcoming' },
+  { phase: 'Phase 8.5', title: 'LLM / AI Security', detail: 'Prompt injection, RAG security, AI agent testing.', state: 'upcoming' },
   { phase: 'Phase 9', title: 'Practice + Reporting', detail: 'Machines, writeups, professional reporting.', state: 'upcoming' },
   { phase: 'Phase 10', title: 'Cloud Security', detail: 'AWS/Azure misconfiguration and cloud pentesting.', state: 'upcoming' },
   { phase: 'Phase 11', title: 'AppSec', detail: 'Application security — secure SDLC and code review basics.', state: 'upcoming' },

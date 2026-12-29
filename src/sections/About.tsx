@@ -6,7 +6,7 @@ const facts = [
   { icon: GraduationCap, title: 'Education', text: 'Diploma in Engineering (CST) at Mymensingh Polytechnic Institute, session 2024–25.' },
   { icon: ShieldCheck, title: 'Foundation done', text: 'Networking fundamentals completed and Linux basic commands learned. Kali Linux lab running in VirtualBox.' },
   { icon: BookOpen, title: 'Learning now', text: 'Python basics and deeper Linux/networking, with notes documented publicly on GitHub.' },
-  { icon: Target, title: 'Career goal', text: 'Penetration Tester — first Web/API Pentesting with Cloud Security, then AppSec.' },
+  { icon: Target, title: 'Career goal', text: 'AI Security Engineer — entry through Web/API Pentesting, then Cloud Security and AppSec.' },
 ];
 
 const nowLearning = ['Python basics — small scripts', 'Linux deeper — permissions, services', 'Networking — going beyond fundamentals'];
