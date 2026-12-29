@@ -217,12 +217,21 @@ export default function Contact() {
                 ) : (
                   <Send className="h-4 w-4" aria-hidden />
                 )}
-                {status === 'sending' ? 'Sending...' : 'Send Message'}
+                {status === 'sending' ? 'Sending...' : status === 'success' ? 'Message Sent ✓' : 'Send Message'}
               </button>
               {status === 'success' && (
-                <p className="flex items-center gap-2 text-sm text-accent" role="status">
-                  <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden />
-                  Message sent. Thank you — I will get back to you soon.
+                <div className="flex items-center gap-3 rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-4 py-3.5" role="status">
+                  <CheckCircle2 className="h-6 w-6 shrink-0 text-emerald-500" aria-hidden />
+                  <div>
+                    <p className="text-sm font-bold text-emerald-600 dark:text-emerald-400">Message sent successfully!</p>
+                    <p className="text-xs text-zinc-600 dark:text-neutral-400">Thank you — I will get back to you soon.</p>
+                  </div>
+                </div>
+              )}
+              {status === 'sending' && (
+                <p className="flex items-center gap-2 text-sm text-zinc-500" role="status">
+                  <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
+                  Sending your message, please wait...
                 </p>
               )}
               {status === 'error' && (
