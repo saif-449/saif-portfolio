@@ -10,6 +10,7 @@ const Skills = lazy(() => import('./sections/Skills'));
 const Roadmap = lazy(() => import('./sections/Roadmap'));
 const Projects = lazy(() => import('./sections/Projects'));
 const Contact = lazy(() => import('./sections/Contact'));
+const Faq = lazy(() => import('./sections/Faq'));
 
 // Single-page portfolio: sections + anchor navigation.
 // No router on purpose — one page, faster load, no 404/redirect config needed
@@ -28,6 +29,7 @@ export default function App() {
             <Skills />
             <Roadmap />
             <Projects />
+            <Faq />
             <Contact />
           </Suspense>
         </ErrorBoundary>
