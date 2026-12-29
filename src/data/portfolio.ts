@@ -74,7 +74,7 @@ export const projects: Project[] = [
     description:
       'A full e-commerce web app I built for my own store — product listing, cart and checkout flow with a Supabase backend.',
     tech: ['React', 'Vite', 'Supabase', 'Tailwind CSS'],
-    link: 'https://saif-store-kappa.vercel.app/',
+    link: 'https://neonstorebd.vercel.app/',
     linkLabel: 'Live site',
     status: 'Live',
   },
