@@ -5,9 +5,11 @@ import SectionHeading from '../components/SectionHeading';
 import { profile } from '../data/portfolio';
 import { isSupabaseConfigured, sendContactMessage } from '../lib/supabase';
 
-// Backend: Supabase table public.contact_messages with Row Level Security
-// insert-only for anonymous visitors. If the backend env vars are missing,
-// the form falls back to a mailto link instead of pretending to send.
+// Backend: POST /api/contact (Vercel function) saves to Supabase table
+// public.contact_messages (RLS insert-only for anonymous visitors) and
+// emails a notification via Resend. On network error / 404 (local dev
+// without the function) it falls back to a direct Supabase insert. If the
+// backend env vars are missing, falls back to a mailto link.
 type Status = 'idle' | 'sending' | 'success' | 'error';
 
 export default function Contact() {
@@ -15,6 +17,7 @@ export default function Contact() {
   const [email, setEmail] = useState('');
   const [subject, setSubject] = useState('');
   const [message, setMessage] = useState('');
+  const [website, setWebsite] = useState(''); // honeypot — humans never see/fill this
   const [status, setStatus] = useState<Status>('idle');
   const [errorText, setErrorText] = useState('');
 
@@ -54,18 +57,39 @@ export default function Contact() {
     }
     setStatus('sending');
     setErrorText('');
+    const payload = {
+      name: name.trim(),
+      email: email.trim(),
+      subject: subject.trim() || null,
+      message: message.trim(),
+    };
     try {
-      await sendContactMessage({
-        name: name.trim(),
-        email: email.trim(),
-        subject: subject.trim() || null,
-        message: message.trim(),
-      });
+      let delivered = false;
+      try {
+        const res = await fetch('/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ ...payload, website }),
+        });
+        if (res.ok) {
+          delivered = true;
+        } else if (res.status !== 404) {
+          throw new Error('api-error');
+        }
+        // 404 = function not available (local dev) → fall through to direct insert.
+      } catch (err) {
+        if (err instanceof Error && err.message === 'api-error') throw err;
+        // Network error → fall through to direct Supabase insert.
+      }
+      if (!delivered) {
+        await sendContactMessage(payload);
+      }
       setStatus('success');
       setName('');
       setEmail('');
       setSubject('');
       setMessage('');
+      setWebsite('');
     } catch {
       setStatus('error');
       setErrorText('Message could not be sent. Please try again, or email me directly.');
@@ -113,6 +137,18 @@ export default function Contact() {
           </Reveal>
           <Reveal delay={0.1} className="lg:col-span-3">
             <form onSubmit={handleSubmit} className="glass space-y-5 rounded-3xl border border-line p-6 shadow-card sm:p-8" aria-label="Contact form">
+              {/* Honeypot spam trap: hidden from humans, bots fill it and get silently dropped. */}
+              <div className="hidden" aria-hidden="true">
+                <label htmlFor="contact-website">Website</label>
+                <input
+                  id="contact-website"
+                  type="text"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={website}
+                  onChange={(e) => setWebsite(e.target.value)}
+                />
+              </div>
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
                   <label htmlFor="contact-name" className="mb-2 block text-sm font-medium text-neutral-300">

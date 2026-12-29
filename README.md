@@ -79,6 +79,28 @@ VITE_SUPABASE_PUBLISHABLE_KEY=sb_publishable_...   # public client key
 - If the variables are missing, the form falls back to a `mailto:` link
   instead of pretending to send.
 
+## Email notification (Resend)
+
+On Vercel, the form posts to the serverless function `api/contact.js`,
+which saves the message to Supabase and then emails a notification via
+[Resend](https://resend.com) (from `onboarding@resend.dev`, `reply_to` set
+to the visitor, so replying in Gmail answers them directly). If email
+fails, the message is still saved in Supabase and the visitor sees success.
+A hidden honeypot field silently drops bot submissions. In local dev
+(no function), the form falls back to a direct Supabase insert.
+
+Server-side environment variables (Vercel → Project Settings →
+Environment Variables; **never commit the real key**):
+
+```bash
+RESEND_API_KEY=re_...                    # secret, server-side only
+CONTACT_TO_EMAIL=alviahmedsaif321@gmail.com   # where notifications go
+```
+
+Note: Resend's shared `onboarding@resend.dev` sender can only deliver to
+the email address that owns the Resend account until a custom domain is
+verified in Resend.
+
 ## Content honesty
 
 Skills show real status only (Done / Learning / Next). No invented certifications,
